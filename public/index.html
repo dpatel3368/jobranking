@@ -197,6 +197,9 @@ const key = d => d.jid + '-' + (d.tid || 'base');
 const BY = Object.fromEntries(DATA.map(d => [key(d), d]));
 const BASE = DATA.map(key);
 const WAS = Object.fromEntries(BASE.map((k, i) => [k, i + 1]));
+// Earlier published baseline (32 jobs); recognize stale, untouched drafts.
+const OLD_BASE = ["113889369-26588101","113889369-126765352","113885527-26588101","113885527-26407620","113885527-126765352","113885513-126678724","113889369-26407620","113885527-126678724","113885513-126791717","113889369-base","113885513-base","113885998-base","113885527-base","113885527-126791717","113885612-base","113886009-26588101","113886009-26407620","113886009-126765352","113887458-base","113891011-base","113885527-126767285","113885527-126760775","113885241-base","113886009-126767285","113889369-126767285","113885998-126788653","113885527-126788653","33311413-base","41819799-base","113886009-base","113885513-126788653","113889369-126668881"];
+const BASELINE = BASE.join('|');
 const jtName = s => String(s || '').replace(/\.+$/, '');
 const label = d => jtName(d.jt) + (d.tag ? ' + ' + d.tag : '');
 const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -208,7 +211,7 @@ const ICON = {
   dn: SVG('<path d="M3.5 5.5 8 10l4.5-4.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>')
 };
 
-const fresh = () => ({order: [...BASE], notes: {}, name: '', overall: '', confirmed: false, moves: 0, activeSec: 0, movedKeys: []});
+const fresh = () => ({baseline: BASELINE, order: [...BASE], notes: {}, name: '', overall: '', confirmed: false, moves: 0, activeSec: 0, movedKeys: []});
 let state = fresh();
 const open = new Set();
 let touched = false, tm;
@@ -223,15 +226,27 @@ function fill(){
   $('who').value = state.name;
   $('overall').value = state.overall; $('confirm').checked = state.confirmed;
 }
+function restoreRanking(s){
+  const raw = Array.isArray(s.order) ? s.order : [];
+  const order = clean(raw);
+  const movedKeys = [...new Set((Array.isArray(s.movedKeys) ? s.movedKeys : []).filter(k => BY[k]))];
+  const same = (a,b) => a.length === b.length && a.every((k,i) => k === b[i]);
+  // Never treat a prior baseline or an untouched saved order as customer movement.
+  if (!movedKeys.length || same(order, BASE) || same(raw, OLD_BASE) || same(order, clean(OLD_BASE))) {
+    return {order: [...BASE], movedKeys: [], reset: true};
+  }
+  // Retain genuinely reordered customer answers rather than silently discarding them.
+  return {order, movedKeys, reset: false};
+}
 function apply(s){
-  const f = fresh();
+  const f = fresh(), rank = restoreRanking(s);
   state = {
-    order: clean(s.order), notes: Object.assign({}, s.notes || {}),
+    baseline: BASELINE, order: rank.order, notes: Object.assign({}, s.notes || {}),
     name: s.name || '',
     overall: s.overall || '', confirmed: !!s.confirmed,
     moves: +(s.moves ?? (s.review && s.review.moveActions)) || f.moves,
     activeSec: +(s.activeSec ?? (s.review && s.review.activeSec)) || f.activeSec,
-    movedKeys: (Array.isArray(s.movedKeys) ? s.movedKeys : []).filter(k => BY[k])
+    movedKeys: rank.movedKeys
   };
   fill();
 }
@@ -241,7 +256,7 @@ function changed(){ touched = true; clearTimeout(tm); tm = setTimeout(persist, 4
 function render(focusK, focusSel){
   const ul = $('rank'), n = state.order.length;
   ul.innerHTML = state.order.map((k, i) => {
-    const d = BY[k], mv = WAS[k] - (i + 1), o = open.has(k), note = state.notes[k] || '';
+    const d = BY[k], mv = state.movedKeys.length ? WAS[k] - (i + 1) : 0, o = open.has(k), note = state.notes[k] || '';
     const m = mv > 0 ? `<span class="mv up">Up ${mv}</span>` : mv < 0 ? `<span class="mv dn">Down ${-mv}</span>` : '';
     const tag = d.tag ? `<span class="tag">${esc(d.tag)}</span>` : '';
     const nm = esc(label(d));
@@ -429,7 +444,7 @@ setInterval(() => {
 function start(d){
   let s = d && Array.isArray(d.order) ? d : null;
   if (!s) { try { const r = JSON.parse(localStorage.getItem(LS) || 'null'); if (r && Array.isArray(r.order)) s = r; } catch (e) {} }
-  if (s) { apply(s); touched = true; }
+  if (s) { apply(s); touched = true; persist(); }
   render();
 }
 start({});
