@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Halfmoon ranking submissions</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#F3F6F7; --surface:#FFFFFF; --ink:#16303B; --ink-2:#4B636E; --ink-3:#7F929B;
+  --line:#DCE4E8; --line-2:#EBF0F2; --track:#E8EEF1;
+  --computed:#1F7F8C; --override:#C58A1B; --off:#B5475F;
+  --computed-bg:#DDF0F2; --override-bg:#F8ECD3; --off-bg:#F6DEE3;
+  --focus:#1F5FD1;
+  --display:"Bricolage Grotesque","Avenir Next","Segoe UI",system-ui,sans-serif;
+  --body:"Instrument Sans","Avenir Next","Segoe UI",system-ui,sans-serif;
+  box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px);
+  padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --bg:#0F1A20; --surface:#16252D; --ink:#E6EEF1; --ink-2:#A3B5BD; --ink-3:#6F848E;
+    --line:#26383F; --line-2:#1E3038; --track:#223640;
+    --computed:#4FB7C4; --override:#E3AE4A; --off:#E47F95;
+    --computed-bg:#17383E; --override-bg:#3A2F17; --off-bg:#3F2029;
+    --focus:#7DA8FF;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#0F1A20; --surface:#16252D; --ink:#E6EEF1; --ink-2:#A3B5BD; --ink-3:#6F848E;
+  --line:#26383F; --line-2:#1E3038; --track:#223640;
+  --computed:#4FB7C4; --override:#E3AE4A; --off:#E47F95;
+  --computed-bg:#17383E; --override-bg:#3A2F17; --off-bg:#3F2029;
+  --focus:#7DA8FF;
+}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--body);font-size:15px;line-height:1.45;-webkit-font-smoothing:antialiased}
+button,input,select,textarea{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--focus);outline-offset:2px;border-radius:6px}
+.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+/* header */
+header.top{padding:40px 0 8px}
+h1{font-family:var(--display);font-weight:700;font-size:clamp(30px,5vw,46px);line-height:1.04;letter-spacing:-.02em;margin:0 0 10px}
+.lede{max-width:70ch;color:var(--ink-2);margin:0 0 10px;font-size:16px}
+
+/* fields */
+.fl{display:grid;gap:6px;font-size:13.5px;font-weight:500;color:var(--ink-2);min-width:0}
+.fl input,.fl select{height:44px;border:1px solid var(--line);border-radius:10px;background:var(--bg);padding:0 12px;font-size:16px;width:100%}
+.fl textarea{width:100%;min-height:84px;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--bg);font-size:16px;resize:vertical}
+.who{display:grid;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:18px 20px;margin:20px 0 0}
+.req{color:var(--off)}
+fieldset.fl{border:0;padding:0;margin:0}
+fieldset.fl legend{padding:0;margin:0 0 8px;font-size:15px;font-weight:600;color:var(--ink);max-width:70ch;line-height:1.4}
+.seg2{display:flex;gap:8px;flex-wrap:wrap}
+.seg2 label{display:inline-flex;align-items:center;gap:8px;height:44px;padding:0 16px;border:1px solid var(--line);border-radius:10px;background:var(--bg);cursor:pointer;font-size:15px;font-weight:500;color:var(--ink)}
+.seg2 input{width:18px;height:18px;margin:0;accent-color:var(--computed)}
+.seg2 label:has(input:checked){border-color:var(--computed);background:var(--computed-bg)}
+.opt{color:var(--ink-3);font-weight:400}
+.who .fl{max-width:420px}
+
+/* ledger */
+.ledger{margin-top:18px;background:var(--surface);border:1px solid var(--line);border-radius:14px;overflow:hidden;margin-bottom:24px}
+ul{list-style:none;margin:0;padding:0}
+li{border-bottom:1px solid var(--line-2)}
+li:last-child{border-bottom:0}
+.nm{display:flex;flex-wrap:wrap;gap:4px 8px;align-items:baseline;min-width:0}
+.nm strong{font-weight:600}
+.tag{font-size:13px;font-weight:500;padding:1px 9px;border-radius:999px;background:var(--bg);border:1px solid var(--line);color:var(--ink-2);white-space:nowrap}
+.sec{display:flex;align-items:baseline;justify-content:space-between;gap:12px;padding:20px 20px 14px;background:var(--surface);border-bottom:1px solid var(--line);border-left:5px solid var(--computed)}
+.sec h2{font-family:var(--display);font-weight:700;font-size:23px;letter-spacing:-.015em;margin:0}
+.sec span{font-size:13.5px;color:var(--ink-3);font-variant-numeric:tabular-nums}
+@media (max-width:720px){.sec{padding:16px 14px 12px}}
+
+/* sortable rows */
+.it{background:var(--surface)}
+.it .row{display:grid;grid-template-columns:24px 28px minmax(0,1fr) auto;gap:0 12px;align-items:center;padding:8px 14px 8px 12px;min-height:60px;cursor:grab;user-select:none;-webkit-user-select:none}
+.it .row button{cursor:pointer}
+.it .row:hover{background:color-mix(in srgb,var(--bg) 60%,var(--surface))}
+.grip{width:24px;height:44px;display:grid;place-items:center;color:var(--ink-3)}
+.grip svg{width:16px;height:16px}
+.nodrag .grip{visibility:hidden}
+.rk{text-align:right;font-size:15px;font-weight:600;color:var(--ink-3);font-variant-numeric:tabular-nums}
+.mv{font-size:12.5px;font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap}
+.mv.up{color:var(--computed)} .mv.dn{color:var(--off)}
+.ctl{display:flex;gap:6px}
+.ib{min-width:44px;height:44px;border:1px solid var(--line);background:var(--surface);border-radius:10px;display:grid;place-items:center;cursor:pointer;color:var(--ink-2);padding:0}
+.ib:hover:not(:disabled){color:var(--ink);border-color:var(--ink-3)}
+.ib:disabled{opacity:.3;cursor:default}
+.ib svg{width:16px;height:16px}
+.ib.nt{padding:0 14px;font-size:14px;font-weight:600}
+.it.noted .ib.nt{border-color:var(--override);color:var(--override);background:var(--override-bg)}
+.ib.nt[aria-expanded="true"]{background:var(--ink);color:var(--surface);border-color:var(--ink)}
+.detail{padding:0 14px 16px 88px}
+.ids{margin:8px 0 0;font-size:12.5px;color:var(--ink-3)}
+.ids code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:12.5px;color:var(--ink-2);margin-right:14px}
+.ghost{opacity:.45;background:var(--computed-bg)!important}
+.sortable-fallback,.sortable-drag{box-shadow:0 10px 30px rgba(0,0,0,.18);border-radius:10px}
+@media (max-width:720px){
+  .it .row{grid-template-columns:20px 24px minmax(0,1fr);grid-template-areas:"g r n" ". . c";gap:8px 10px;padding:10px 12px 10px 8px}
+  .grip{grid-area:g}.it .rk{grid-area:r}.it .nm{grid-area:n}.ctl{grid-area:c}
+  .detail{padding:0 12px 14px 12px}
+}
+
+/* send panel */
+.send{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:22px 20px;margin:0 0 56px;display:grid;gap:16px}
+.send h2{font-family:var(--display);font-weight:700;font-size:23px;letter-spacing:-.015em;margin:0}
+.okbox{display:flex;gap:12px;align-items:flex-start;font-size:15px;font-weight:500;cursor:pointer;max-width:70ch}
+.okbox input{width:22px;height:22px;margin:0;flex:none;accent-color:var(--computed)}
+.acts{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.btn{height:44px;padding:0 18px;border-radius:10px;border:1px solid var(--line);background:var(--surface);font-weight:600;cursor:pointer}
+.btn:hover:not(:disabled){border-color:var(--ink-3)}
+.btn.pri{background:var(--computed);border-color:var(--computed);color:var(--surface)}
+.btn:disabled{opacity:.5;cursor:default}
+.status{font-size:14px;color:var(--ink-2);min-height:20px;margin:0}
+.status.ok{color:var(--computed)} .status.err{color:var(--off)}
+.lnk{background:none;border:0;padding:0 4px;color:var(--focus);font-weight:600;cursor:pointer;text-decoration:underline}
+.priv{font-size:13px;color:var(--ink-3);margin:0;max-width:80ch}
+.fb{display:grid;gap:10px;justify-items:start}
+.fb .fl{width:100%}
+.fb textarea{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:13px;min-height:200px}
+[hidden]{display:none!important}
+@media (max-width:720px){.wrap{padding:0 14px}.who{padding:16px 14px}}
+/* owner tabs and submissions */
+.pages{position:sticky;top:env(safe-area-inset-top,0px);z-index:10;background:var(--bg);border-bottom:1px solid var(--line)}
+.pages .wrap{display:flex;gap:4px;align-items:flex-end}
+.pages button{background:none;border:0;padding:14px 16px 12px;color:var(--ink-3);font-weight:500;cursor:pointer;border-bottom:3px solid transparent;margin-bottom:-1px}
+.pages button[aria-selected="true"]{color:var(--ink);border-bottom-color:var(--computed)}
+.pages button:hover{color:var(--ink)}
+.empty{padding:40px 20px;text-align:center;color:var(--ink-2);background:var(--surface);border:1px dashed var(--line);border-radius:14px;margin:18px 0 56px}
+.sub{background:var(--surface);border:1px solid var(--line);border-radius:14px;margin:18px 0;overflow:hidden}
+.sub:last-child{margin-bottom:56px}
+.sub summary{list-style:none;cursor:pointer;padding:16px 20px;display:grid;gap:10px}
+.sub summary::-webkit-details-marker{display:none}
+.sub summary:hover{background:color-mix(in srgb,var(--bg) 50%,var(--surface))}
+.sh{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 14px}
+.sh h2{font-family:var(--display);font-size:21px;font-weight:700;letter-spacing:-.01em;margin:0}
+.sh span{font-size:13.5px;color:var(--ink-3)}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.ch{font-size:13px;font-weight:600;padding:2px 10px;border-radius:999px;background:var(--bg);border:1px solid var(--line);color:var(--ink-2)}
+.ch.good{background:var(--computed-bg);border-color:transparent;color:var(--computed)}
+.ch.warn{background:var(--override-bg);border-color:transparent;color:var(--override)}
+.ch.bad{background:var(--off-bg);border-color:transparent;color:var(--off)}
+.sb{padding:0 20px 18px;display:grid;gap:14px}
+.sb h3{font-size:14px;font-weight:600;color:var(--ink-2);margin:0}
+.fbk{margin:0;padding:12px 14px;background:var(--bg);border-radius:10px;font-size:14.5px;white-space:pre-wrap;overflow-wrap:anywhere}
+.cmp{width:100%;border-collapse:collapse;font-size:14px}
+.cmp th{font-size:13px;color:var(--ink-3);text-align:left;font-weight:600;padding:6px 8px;border-bottom:1px solid var(--line)}
+.cmp td{padding:8px;border-bottom:1px solid var(--line-2);vertical-align:top}
+.cmp td:first-child{width:40px;font-weight:600;font-variant-numeric:tabular-nums;color:var(--ink-3)}
+.cmp td:last-child{white-space:nowrap;font-variant-numeric:tabular-nums}
+.cmp tr.you td{background:color-mix(in srgb,var(--override-bg) 50%,transparent)}
+.cmp .tag{margin-left:6px}
+.cmp .note{display:block;margin-top:4px;color:var(--ink-2);font-size:13.5px;overflow-wrap:anywhere}
+.cmp .up{color:var(--computed);font-weight:600}.cmp .dn{color:var(--off);font-weight:600}
+.cmp .was{color:var(--ink-3)}
+.btn.danger{border-color:var(--off);color:var(--off);justify-self:start}
+.key{font-size:13px;color:var(--ink-3);margin:0}
+.key i{display:inline-block;width:12px;height:12px;border-radius:3px;background:color-mix(in srgb,var(--override-bg) 50%,transparent);border:1px solid var(--override);vertical-align:-1px;margin-right:6px}
+
+/* admin page */
+.bar{margin:18px 0 0}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:20px;margin:18px 0 8px;display:grid;gap:12px}
+.panel h2,.h2{font-family:var(--display);font-weight:700;font-size:23px;letter-spacing:-.015em;margin:0}
+.h2{margin:28px 0 0}
+.mk{display:flex;flex-wrap:wrap;gap:10px;align-items:end}
+.mk .fl{flex:1 1 240px;max-width:420px}
+.links{display:grid;gap:8px}
+.lk{display:grid;grid-template-columns:minmax(0,200px) minmax(0,1fr) auto;gap:10px;align-items:center;border:1px solid var(--line-2);border-radius:12px;padding:10px 12px;background:var(--bg)}
+.lk.none{display:block;color:var(--ink-3);border-style:dashed}
+.ln{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center}
+.url{height:40px;border:1px solid var(--line);border-radius:9px;background:var(--surface);padding:0 10px;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:13px;width:100%;color:var(--ink-2)}
+.la{display:flex;gap:8px}
+.priv code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:12.5px;color:var(--ink-2);overflow-wrap:anywhere}
+.scroll{overflow-x:auto}
+@media (max-width:720px){.lk{grid-template-columns:minmax(0,1fr)}}
+</style>
+</head>
+<body>
+<main class="wrap">
+  <header class="top">
+    <h1>Halfmoon ranking submissions</h1>
+    <p class="lede">Every answer to the plumbing value ranking form, newest first. Only people with the admin password can see this page.</p>
+  </header>
+
+  <form class="who" id="login">
+    <label class="fl">Admin password<input id="pw" type="password" autocomplete="current-password" required></label>
+    <div class="acts"><button class="btn pri" type="submit">Open submissions</button></div>
+    <p class="status err" id="loginMsg" aria-live="polite"></p>
+  </form>
+
+  <div id="app" hidden>
+    <div class="acts bar">
+      <button class="btn" id="refresh" type="button">Refresh</button>
+      <button class="btn" id="signout" type="button">Sign out</button>
+      <span class="priv" id="updated"></span>
+    </div>
+
+    <section class="panel">
+      <h2>Personal links</h2>
+      <p class="priv">Make one link per manager so you can see who has answered. The name fills in for them, and submitting again updates their answer. Anyone with the plain link can still submit, and those answers show up below too.</p>
+      <form id="mk" class="mk">
+        <label class="fl">Manager's name<input id="mkname" type="text" autocomplete="off" placeholder="For example, Jordan Lee"></label>
+        <button class="btn pri" type="submit">Create link</button>
+      </form>
+      <p class="status" id="linkMsg" aria-live="polite"></p>
+      <ul id="links" class="links"></ul>
+      <p class="priv">Plain link for anyone: <code id="plain"></code></p>
+    </section>
+
+    <h2 class="h2">Answers <span id="count"></span></h2>
+    <div id="subs"></div>
+  </div>
+</main>
+
+<script>
+{
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const KEY = 'halfmoon-admin-key';
+let pw = '';
+try { pw = sessionStorage.getItem(KEY) || ''; } catch (e) {}
+let data = {responses: [], links: []}, first = true, armed = null, armTm;
+
+async function api(opts){
+  const r = await fetch('/api/admin', Object.assign({}, opts, {headers: {'Content-Type': 'application/json', 'x-admin-key': pw}}));
+  let j = {}; try { j = await r.json(); } catch (e) {}
+  if (!r.ok) { const err = new Error(j.error || ('The server answered ' + r.status)); err.status = r.status; throw err; }
+  return j;
+}
+const linkUrl = t => location.origin + '/?t=' + encodeURIComponent(t);
+const when = ms => ms ? new Date(ms).toLocaleString() : 'Unknown time';
+
+function subHTML(r, isOpen){
+  const rv = r.review || {};
+  const mv = +rv.rowsYouMoved || 0, secs = +rv.activeSec || 0, nn = +rv.notesAdded || 0;
+  const time = secs < 60 ? 'Under a minute' : `About ${Math.round(secs / 60)} min`;
+  const chips = [
+    `<span class="ch ${mv ? 'good' : 'warn'}">${mv} row${mv === 1 ? '' : 's'} moved</span>`,
+    `<span class="ch">${time} on the page</span>`,
+    `<span class="ch">${nn} note${nn === 1 ? '' : 's'}</span>`,
+    r.agree === 'yes' ? '<span class="ch good">Agrees with how we use it</span>' : r.agree === 'partly' ? '<span class="ch warn">Partly agrees</span>' : r.agree === 'no' ? '<span class="ch bad">Disagrees</span>' : '',
+    r.confirmed ? '<span class="ch good">Confirmed every row</span>' : '<span class="ch bad">Did not confirm</span>',
+    !mv && secs < 120 ? '<span class="ch bad">Possible rubber stamp</span>' : ''
+  ].join('');
+  const order = Array.isArray(r.order) ? r.order : [];
+  const mine = new Set(Array.isArray(r.movedKeys) ? r.movedKeys : []);
+  const items = Array.isArray(r.items) ? r.items : [];
+  const rows = items.map((it, i) => {
+    const d = (+it.current || 0) - (+it.rank || 0);
+    const ch = !it.current ? '' : d > 0 ? `<span class="up">Up ${d}</span> <span class="was">(was ${+it.current})</span>` : d < 0 ? `<span class="dn">Down ${-d}</span> <span class="was">(was ${+it.current})</span>` : '<span class="was">Same</span>';
+    return `<tr class="${mine.has(order[i]) ? 'you' : ''}"><td>${+it.rank || i + 1}</td><td><strong>${esc(it.jt || '')}</strong>${it.tag ? `<span class="tag">${esc(it.tag)}</span>` : ''}${it.note ? `<span class="note"><b>Note:</b> ${esc(it.note)}</span>` : ''}</td><td>${ch}</td></tr>`;
+  }).join('');
+  const meta = [when(r.at), r.viaLink ? 'personal link' + (r.linkName && r.linkName !== r.name ? ' for ' + r.linkName : '') : 'plain link', (+r.submits || 1) > 1 ? `submitted ${+r.submits} times` : ''].filter(Boolean).join(' · ');
+  return `<details class="sub" data-id="${esc(r.id)}"${isOpen ? ' open' : ''}>
+    <summary><div class="sh"><h2>${esc(r.name || 'No name given')}</h2><span>${esc(meta)}</span></div><div class="chips">${chips}</div></summary>
+    <div class="sb">
+      ${r.agreeWhy ? `<h3>What they would change about how we use it</h3><p class="fbk">${esc(r.agreeWhy)}</p>` : ''}
+      ${r.overall ? `<h3>Anything else</h3><p class="fbk">${esc(r.overall)}</p>` : ''}
+      <h3>Their ranking</h3>
+      <p class="key"><i></i>Rows they moved themselves</p>
+      <div class="scroll"><table class="cmp"><thead><tr><th>Rank</th><th>Job type and tag</th><th>Change from yours</th></tr></thead><tbody>${rows}</tbody></table></div>
+      <button class="btn danger" type="button" data-del="${esc(r.id)}">Delete this submission</button>
+    </div>
+  </details>`;
+}
+
+function render(){
+  const rs = data.responses, ls = data.links;
+  $('count').textContent = rs.length ? `(${rs.length})` : '';
+  const opened = new Set([...document.querySelectorAll('#subs details[open]')].map(x => x.dataset.id));
+  $('subs').innerHTML = rs.length
+    ? rs.map((r, i) => subHTML(r, opened.has(r.id) || (first && i === 0))).join('')
+    : '<p class="empty">No submissions yet. They show up here after someone submits. Use Refresh to check again.</p>';
+  if (rs.length) first = false;
+  $('links').innerHTML = ls.length ? ls.map(l => `<li class="lk">
+      <div class="ln"><strong>${esc(l.name)}</strong>${l.submitted ? '<span class="ch good">Submitted</span>' : '<span class="ch warn">Not yet</span>'}</div>
+      <input class="url" type="text" readonly value="${esc(linkUrl(l.t))}" aria-label="Personal link for ${esc(l.name)}">
+      <div class="la"><button class="btn" type="button" data-copy="${esc(l.t)}">Copy link</button><button class="btn danger" type="button" data-unlink="${esc(l.t)}">Remove</button></div>
+    </li>`).join('') : '<li class="lk none">No personal links yet.</li>';
+  const waiting = ls.filter(l => !l.submitted).length;
+  $('linkMsg').textContent = ls.length ? (waiting ? `${waiting} of ${ls.length} people with a personal link have not submitted yet.` : 'Everyone with a personal link has submitted.') : '';
+  $('linkMsg').className = 'status';
+  $('updated').textContent = 'Updated ' + new Date().toLocaleTimeString();
+}
+
+async function load(){
+  try {
+    data = await api({method: 'GET'});
+    $('login').hidden = true; $('app').hidden = false;
+    render();
+  } catch (e) {
+    if (e.status === 401 || e.status === 500) {
+      $('app').hidden = true; $('login').hidden = false;
+      $('loginMsg').textContent = pw ? e.message : '';
+      if (e.status === 401) { pw = ''; try { sessionStorage.removeItem(KEY); } catch (x) {} }
+    } else { $('updated').textContent = 'Could not refresh: ' + e.message; }
+  }
+}
+
+$('login').addEventListener('submit', e => {
+  e.preventDefault();
+  pw = $('pw').value;
+  try { sessionStorage.setItem(KEY, pw); } catch (x) {}
+  $('loginMsg').textContent = 'Checking…';
+  load();
+});
+$('refresh').addEventListener('click', load);
+$('signout').addEventListener('click', () => {
+  pw = ''; try { sessionStorage.removeItem(KEY); } catch (x) {}
+  $('app').hidden = true; $('login').hidden = false; $('pw').value = ''; $('loginMsg').textContent = '';
+});
+$('mk').addEventListener('submit', async e => {
+  e.preventDefault();
+  const name = $('mkname').value.trim();
+  if (!name) { $('linkMsg').textContent = 'Add a name first.'; $('linkMsg').className = 'status err'; $('mkname').focus(); return; }
+  try {
+    await api({method: 'POST', body: JSON.stringify({action: 'link', name})});
+    $('mkname').value = '';
+    await load();
+    $('linkMsg').textContent = `Link created for ${name}. Copy it below and send it to them.`; $('linkMsg').className = 'status ok';
+  } catch (err) { $('linkMsg').textContent = err.message; $('linkMsg').className = 'status err'; }
+});
+$('links').addEventListener('click', async e => {
+  const c = e.target.closest('[data-copy]');
+  if (c) {
+    const input = c.closest('li').querySelector('.url');
+    try { await navigator.clipboard.writeText(input.value); c.textContent = 'Copied'; setTimeout(() => { c.textContent = 'Copy link'; }, 1500); }
+    catch (x) { input.select(); c.textContent = 'Press Ctrl+C or Cmd+C'; }
+    return;
+  }
+  const u = e.target.closest('[data-unlink]');
+  if (u) {
+    const t = u.dataset.unlink;
+    if (armed !== 'l' + t) { armed = 'l' + t; u.textContent = 'Click again to remove'; clearTimeout(armTm); armTm = setTimeout(() => { armed = null; u.textContent = 'Remove'; }, 4000); return; }
+    armed = null; u.disabled = true;
+    try { await api({method: 'POST', body: JSON.stringify({action: 'unlink', t})}); await load(); }
+    catch (err) { u.disabled = false; u.textContent = 'Could not remove'; }
+  }
+});
+$('subs').addEventListener('click', async e => {
+  const b = e.target.closest('[data-del]');
+  if (!b) return;
+  const id = b.dataset.del;
+  if (armed !== 's' + id) { armed = 's' + id; b.textContent = 'Click again to delete'; clearTimeout(armTm); armTm = setTimeout(() => { armed = null; b.textContent = 'Delete this submission'; }, 4000); return; }
+  armed = null; b.disabled = true; b.textContent = 'Deleting…';
+  try { await api({method: 'POST', body: JSON.stringify({action: 'delete', id})}); await load(); }
+  catch (err) { b.disabled = false; b.textContent = 'Could not delete. Try again'; }
+});
+
+$('plain').textContent = location.origin + '/';
+if (pw) load();
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Halfmoon plumbing value ranking</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#F3F6F7; --surface:#FFFFFF; --ink:#16303B; --ink-2:#4B636E; --ink-3:#7F929B;
+  --line:#DCE4E8; --line-2:#EBF0F2; --track:#E8EEF1;
+  --computed:#1F7F8C; --override:#C58A1B; --off:#B5475F;
+  --computed-bg:#DDF0F2; --override-bg:#F8ECD3; --off-bg:#F6DEE3;
+  --focus:#1F5FD1;
+  --display:"Bricolage Grotesque","Avenir Next","Segoe UI",system-ui,sans-serif;
+  --body:"Instrument Sans","Avenir Next","Segoe UI",system-ui,sans-serif;
+  box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px);
+  padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --bg:#0F1A20; --surface:#16252D; --ink:#E6EEF1; --ink-2:#A3B5BD; --ink-3:#6F848E;
+    --line:#26383F; --line-2:#1E3038; --track:#223640;
+    --computed:#4FB7C4; --override:#E3AE4A; --off:#E47F95;
+    --computed-bg:#17383E; --override-bg:#3A2F17; --off-bg:#3F2029;
+    --focus:#7DA8FF;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#0F1A20; --surface:#16252D; --ink:#E6EEF1; --ink-2:#A3B5BD; --ink-3:#6F848E;
+  --line:#26383F; --line-2:#1E3038; --track:#223640;
+  --computed:#4FB7C4; --override:#E3AE4A; --off:#E47F95;
+  --computed-bg:#17383E; --override-bg:#3A2F17; --off-bg:#3F2029;
+  --focus:#7DA8FF;
+}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--body);font-size:15px;line-height:1.45;-webkit-font-smoothing:antialiased}
+button,input,select,textarea{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--focus);outline-offset:2px;border-radius:6px}
+.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+/* header */
+header.top{padding:40px 0 8px}
+h1{font-family:var(--display);font-weight:700;font-size:clamp(30px,5vw,46px);line-height:1.04;letter-spacing:-.02em;margin:0 0 10px}
+.lede{max-width:70ch;color:var(--ink-2);margin:0 0 10px;font-size:16px}
+
+/* fields */
+.fl{display:grid;gap:6px;font-size:13.5px;font-weight:500;color:var(--ink-2);min-width:0}
+.fl input,.fl select{height:44px;border:1px solid var(--line);border-radius:10px;background:var(--bg);padding:0 12px;font-size:16px;width:100%}
+.fl textarea{width:100%;min-height:84px;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--bg);font-size:16px;resize:vertical}
+.who{display:grid;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:18px 20px;margin:20px 0 0}
+.req{color:var(--off)}
+fieldset.fl{border:0;padding:0;margin:0}
+fieldset.fl legend{padding:0;margin:0 0 8px;font-size:15px;font-weight:600;color:var(--ink);max-width:70ch;line-height:1.4}
+.seg2{display:flex;gap:8px;flex-wrap:wrap}
+.seg2 label{display:inline-flex;align-items:center;gap:8px;height:44px;padding:0 16px;border:1px solid var(--line);border-radius:10px;background:var(--bg);cursor:pointer;font-size:15px;font-weight:500;color:var(--ink)}
+.seg2 input{width:18px;height:18px;margin:0;accent-color:var(--computed)}
+.seg2 label:has(input:checked){border-color:var(--computed);background:var(--computed-bg)}
+.opt{color:var(--ink-3);font-weight:400}
+.who .fl{max-width:420px}
+
+/* ledger */
+.ledger{margin-top:18px;background:var(--surface);border:1px solid var(--line);border-radius:14px;overflow:hidden;margin-bottom:24px}
+ul{list-style:none;margin:0;padding:0}
+li{border-bottom:1px solid var(--line-2)}
+li:last-child{border-bottom:0}
+.nm{display:flex;flex-wrap:wrap;gap:4px 8px;align-items:baseline;min-width:0}
+.nm strong{font-weight:600}
+.tag{font-size:13px;font-weight:500;padding:1px 9px;border-radius:999px;background:var(--bg);border:1px solid var(--line);color:var(--ink-2);white-space:nowrap}
+.sec{display:flex;align-items:baseline;justify-content:space-between;gap:12px;padding:20px 20px 14px;background:var(--surface);border-bottom:1px solid var(--line);border-left:5px solid var(--computed)}
+.sec h2{font-family:var(--display);font-weight:700;font-size:23px;letter-spacing:-.015em;margin:0}
+.sec span{font-size:13.5px;color:var(--ink-3);font-variant-numeric:tabular-nums}
+@media (max-width:720px){.sec{padding:16px 14px 12px}}
+
+/* sortable rows */
+.it{background:var(--surface)}
+.it .row{display:grid;grid-template-columns:24px 28px minmax(0,1fr) auto;gap:0 12px;align-items:center;padding:8px 14px 8px 12px;min-height:60px;cursor:grab;user-select:none;-webkit-user-select:none}
+.it .row button{cursor:pointer}
+.it .row:hover{background:color-mix(in srgb,var(--bg) 60%,var(--surface))}
+.grip{width:24px;height:44px;display:grid;place-items:center;color:var(--ink-3)}
+.grip svg{width:16px;height:16px}
+.nodrag .grip{visibility:hidden}
+.rk{text-align:right;font-size:15px;font-weight:600;color:var(--ink-3);font-variant-numeric:tabular-nums}
+.mv{font-size:12.5px;font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap}
+.mv.up{color:var(--computed)} .mv.dn{color:var(--off)}
+.ctl{display:flex;gap:6px}
+.ib{min-width:44px;height:44px;border:1px solid var(--line);background:var(--surface);border-radius:10px;display:grid;place-items:center;cursor:pointer;color:var(--ink-2);padding:0}
+.ib:hover:not(:disabled){color:var(--ink);border-color:var(--ink-3)}
+.ib:disabled{opacity:.3;cursor:default}
+.ib svg{width:16px;height:16px}
+.ib.nt{padding:0 14px;font-size:14px;font-weight:600}
+.it.noted .ib.nt{border-color:var(--override);color:var(--override);background:var(--override-bg)}
+.ib.nt[aria-expanded="true"]{background:var(--ink);color:var(--surface);border-color:var(--ink)}
+.detail{padding:0 14px 16px 88px}
+.ids{margin:8px 0 0;font-size:12.5px;color:var(--ink-3)}
+.ids code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:12.5px;color:var(--ink-2);margin-right:14px}
+.ghost{opacity:.45;background:var(--computed-bg)!important}
+.sortable-fallback,.sortable-drag{box-shadow:0 10px 30px rgba(0,0,0,.18);border-radius:10px}
+@media (max-width:720px){
+  .it .row{grid-template-columns:20px 24px minmax(0,1fr);grid-template-areas:"g r n" ". . c";gap:8px 10px;padding:10px 12px 10px 8px}
+  .grip{grid-area:g}.it .rk{grid-area:r}.it .nm{grid-area:n}.ctl{grid-area:c}
+  .detail{padding:0 12px 14px 12px}
+}
+
+/* send panel */
+.send{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:22px 20px;margin:0 0 56px;display:grid;gap:16px}
+.send h2{font-family:var(--display);font-weight:700;font-size:23px;letter-spacing:-.015em;margin:0}
+.okbox{display:flex;gap:12px;align-items:flex-start;font-size:15px;font-weight:500;cursor:pointer;max-width:70ch}
+.okbox input{width:22px;height:22px;margin:0;flex:none;accent-color:var(--computed)}
+.acts{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.btn{height:44px;padding:0 18px;border-radius:10px;border:1px solid var(--line);background:var(--surface);font-weight:600;cursor:pointer}
+.btn:hover:not(:disabled){border-color:var(--ink-3)}
+.btn.pri{background:var(--computed);border-color:var(--computed);color:var(--surface)}
+.btn:disabled{opacity:.5;cursor:default}
+.status{font-size:14px;color:var(--ink-2);min-height:20px;margin:0}
+.status.ok{color:var(--computed)} .status.err{color:var(--off)}
+.lnk{background:none;border:0;padding:0 4px;color:var(--focus);font-weight:600;cursor:pointer;text-decoration:underline}
+.priv{font-size:13px;color:var(--ink-3);margin:0;max-width:80ch}
+.fb{display:grid;gap:10px;justify-items:start}
+.fb .fl{width:100%}
+.fb textarea{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:13px;min-height:200px}
+[hidden]{display:none!important}
+@media (max-width:720px){.wrap{padding:0 14px}.who{padding:16px 14px}}
+</style>
+</head>
+<body>
+<main class="wrap">
+  <header class="top">
+    <h1>Halfmoon plumbing value ranking</h1>
+    <p class="lede">This is how we currently rank your plumbing jobs by value, highest first. We use this order for two things: your top-ranked jobs go to the technicians with the highest revenue predictions for them, and your lowest-ranked jobs are the first to be rescheduled on overbooked days.</p>
+    <p class="lede">Each row is a job type, and some are narrowed by a tag on the job, like the water heater's age or an active leak. A row with no tag covers that job type when none of its tagged rows apply.</p>
+    <p class="lede">Put the rows in the order you would rank them: drag any row (press and hold on a phone) or use the arrows. Add a note anywhere context would help, then submit at the bottom.</p>
+  </header>
+
+  <div class="who">
+    <label class="fl"><span>Your name <span class="req" aria-hidden="true">*</span></span><input id="who" type="text" autocomplete="name" required></label>
+  </div>
+
+  <div class="ledger">
+    <div class="sec"><h2>Plumbing</h2><span id="moved">Current order</span></div>
+    <ul id="rank" aria-label="Your ranking"></ul>
+  </div>
+
+  <div class="send">
+    <h2>Send your ranking</h2>
+    <fieldset class="fl">
+      <legend>Do you agree that your top-ranked jobs should go to the technicians with the highest revenue predictions for them, and that your lowest-ranked jobs should be the first to be rescheduled on overbooked days? <span class="req" aria-hidden="true">*</span></legend>
+      <div class="seg2">
+        <label><input type="radio" name="agree" id="agreeYes" value="yes"> Yes</label>
+        <label><input type="radio" name="agree" id="agreePartly" value="partly"> Partly</label>
+        <label><input type="radio" name="agree" id="agreeNo" value="no"> No</label>
+      </div>
+    </fieldset>
+    <label class="fl" id="agreeWhyWrap" hidden>What would you change?<textarea id="agreeWhy" rows="3" placeholder="For example, jobs that should never be rescheduled, or jobs any tech can handle"></textarea></label>
+    <label class="fl"><span>Anything else we should know? <span class="opt">(optional)</span></span><textarea id="overall" rows="4" placeholder="Seasonal swings, jobs that are worth more than they look, anything we are missing"></textarea></label>
+    <label class="okbox"><input type="checkbox" id="confirm"> I went through every row, and this is the order I would rank them in.</label>
+    <div class="acts">
+      <button class="btn pri" id="submit" type="button">Submit ranking</button>
+      <button class="btn" id="reset" type="button">Reset to current order</button>
+    </div>
+    <input type="text" name="website" id="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px">
+    <p class="status" id="status" aria-live="polite"></p>
+    <p class="priv" id="why"></p>
+    <div class="fb" id="fb" hidden>
+      <label class="fl">Your answers<textarea id="fbtext" readonly></textarea></label>
+      <button class="btn" id="copy" type="button">Copy</button>
+    </div>
+    <p class="priv">Only you and the ProBook team can see what you submit. Along with your answers we note how many rows you moved and roughly how long you spent, so we know how much review went into it. You can come back and submit again.</p>
+  </div>
+</main>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Sortable/1.15.6/Sortable.min.js"></script>
+<script>
+{
+const VARIANT = 'A', VARIANT_LABEL = 'reorder current ranking', LS = 'halfmoon-plumbing-rank-a';
+const DATA = [{"jt":"Water Heater.","tag":"Tankless Replace Opportunity","jid":"113889369","tid":"26588101"},{"jt":"Water Heater.","tag":"Water Heater 8+ years","jid":"113889369","tid":"126765352"},{"jt":"Commercial Plumbing Services","tag":"Tankless Replace Opportunity","jid":"113885527","tid":"26588101"},{"jt":"Commercial Plumbing Services","tag":"WH Tank Opportunity","jid":"113885527","tid":"26407620"},{"jt":"Commercial Plumbing Services","tag":"Water Heater 8+ years","jid":"113885527","tid":"126765352"},{"jt":"Pipe & Water Line Repair","tag":"Slab Leak","jid":"113885513","tid":"126678724"},{"jt":"Water Heater.","tag":"WH Tank Opportunity","jid":"113889369","tid":"26407620"},{"jt":"Commercial Plumbing Services","tag":"Slab Leak","jid":"113885527","tid":"126678724"},{"jt":"Pipe & Water Line Repair","tag":"Frozen Pipe","jid":"113885513","tid":"126791717"},{"jt":"Water Heater.","tag":null,"jid":"113889369","tid":null},{"jt":"Pipe & Water Line Repair","tag":null,"jid":"113885513","tid":null},{"jt":"Yard / Meter Leak","tag":null,"jid":"113885998","tid":null},{"jt":"Commercial Plumbing Services","tag":null,"jid":"113885527","tid":null},{"jt":"Commercial Plumbing Services","tag":"Frozen Pipe","jid":"113885527","tid":"126791717"},{"jt":"General Plumbing Repair","tag":null,"jid":"113885612","tid":null},{"jt":"Inspection/Estimates","tag":"Tankless Replace Opportunity","jid":"113886009","tid":"26588101"},{"jt":"Inspection/Estimates","tag":"WH Tank Opportunity","jid":"113886009","tid":"26407620"},{"jt":"Inspection/Estimates","tag":"Water Heater 8+ years","jid":"113886009","tid":"126765352"},{"jt":"Water Quality Systems","tag":null,"jid":"113887458","tid":null},{"jt":"Valve & Pressure Systems","tag":null,"jid":"113891011","tid":null},{"jt":"Commercial Plumbing Services","tag":"Water Heater 1-7 years","jid":"113885527","tid":"126767285"},{"jt":"Commercial Plumbing Services","tag":"Water Heater Leak","jid":"113885527","tid":"126760775"},{"jt":"Gas Line Service","tag":null,"jid":"113885241","tid":null},{"jt":"Inspection/Estimates","tag":"Water Heater 1-7 years","jid":"113886009","tid":"126767285"},{"jt":"Water Heater.","tag":"Water Heater 1-7 years","jid":"113889369","tid":"126767285"},{"jt":"Yard / Meter Leak","tag":"Active Water Leak","jid":"113885998","tid":"126788653"},{"jt":"Commercial Plumbing Services","tag":"Active Water Leak","jid":"113885527","tid":"126788653"},{"jt":"Member Visit","tag":null,"jid":"33311413","tid":null},{"jt":"Membership Maintenance","tag":null,"jid":"41819799","tid":null},{"jt":"Inspection/Estimates","tag":null,"jid":"113886009","tid":null},{"jt":"Pipe & Water Line Repair","tag":"Active Water Leak","jid":"113885513","tid":"126788653"},{"jt":"Water Heater.","tag":"WH Flush","jid":"113889369","tid":"126668881"}];
+const key = d => d.jid + '-' + (d.tid || 'base');
+const BY = Object.fromEntries(DATA.map(d => [key(d), d]));
+const BASE = DATA.map(key);
+const WAS = Object.fromEntries(BASE.map((k, i) => [k, i + 1]));
+const label = d => d.jt + (d.tag ? ' + ' + d.tag : '');
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const $ = id => document.getElementById(id);
+const SVG = p => `<svg viewBox="0 0 16 16" aria-hidden="true">${p}</svg>`;
+const ICON = {
+  grip: SVG('<g fill="currentColor"><circle cx="5.5" cy="3.5" r="1.4"/><circle cx="10.5" cy="3.5" r="1.4"/><circle cx="5.5" cy="8" r="1.4"/><circle cx="10.5" cy="8" r="1.4"/><circle cx="5.5" cy="12.5" r="1.4"/><circle cx="10.5" cy="12.5" r="1.4"/></g>'),
+  up: SVG('<path d="M3.5 10.5 8 6l4.5 4.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>'),
+  dn: SVG('<path d="M3.5 5.5 8 10l4.5-4.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>')
+};
+
+const fresh = () => ({order: [...BASE], notes: {}, name: '', agree: '', agreeWhy: '', overall: '', confirmed: false, moves: 0, activeSec: 0, movedKeys: []});
+let state = fresh();
+const open = new Set();
+let touched = false, tm;
+
+function clean(order){
+  const seen = new Set(), out = [];
+  (Array.isArray(order) ? order : []).forEach(k => { if (BY[k] && !seen.has(k)) { seen.add(k); out.push(k); } });
+  BASE.forEach(k => { if (!seen.has(k)) out.push(k); });
+  return out;
+}
+function fill(){
+  $('who').value = state.name;
+  ['yes', 'partly', 'no'].forEach(v => { $('agree' + v[0].toUpperCase() + v.slice(1)).checked = state.agree === v; });
+  $('agreeWhy').value = state.agreeWhy; $('agreeWhyWrap').hidden = !state.agree || state.agree === 'yes';
+  $('overall').value = state.overall; $('confirm').checked = state.confirmed;
+}
+function apply(s){
+  const f = fresh();
+  state = {
+    order: clean(s.order), notes: Object.assign({}, s.notes || {}),
+    name: s.name || '', agree: s.agree || '', agreeWhy: s.agreeWhy || '',
+    overall: s.overall || '', confirmed: !!s.confirmed,
+    moves: +(s.moves ?? (s.review && s.review.moveActions)) || f.moves,
+    activeSec: +(s.activeSec ?? (s.review && s.review.activeSec)) || f.activeSec,
+    movedKeys: (Array.isArray(s.movedKeys) ? s.movedKeys : []).filter(k => BY[k])
+  };
+  fill();
+}
+function persist(){ try { localStorage.setItem(LS, JSON.stringify(state)); } catch (e) {} }
+function changed(){ touched = true; clearTimeout(tm); tm = setTimeout(persist, 400); }
+
+function render(focusK, focusSel){
+  const ul = $('rank'), n = state.order.length;
+  ul.innerHTML = state.order.map((k, i) => {
+    const d = BY[k], mv = WAS[k] - (i + 1), o = open.has(k), note = state.notes[k] || '';
+    const tag = d.tag ? `<span class="tag">${esc(d.tag)}</span>` : '';
+    const m = mv > 0 ? `<span class="mv up">Up ${mv}</span>` : mv < 0 ? `<span class="mv dn">Down ${-mv}</span>` : '';
+    const nm = esc(label(d));
+    return `<li class="it${note.trim() ? ' noted' : ''}" data-k="${k}">
+      <div class="row">
+        <span class="grip" aria-hidden="true">${ICON.grip}</span>
+        <span class="rk">${i + 1}</span>
+        <span class="nm"><strong>${esc(d.jt)}</strong>${tag}${m}</span>
+        <span class="ctl">
+          <button class="ib" type="button" data-a="up" aria-label="Move ${nm} up"${i ? '' : ' disabled'}>${ICON.up}</button>
+          <button class="ib" type="button" data-a="dn" aria-label="Move ${nm} down"${i < n - 1 ? '' : ' disabled'}>${ICON.dn}</button>
+          <button class="ib nt" type="button" data-a="note" aria-expanded="${o}" aria-controls="n-${k}" aria-label="Note for ${nm}">Note</button>
+        </span>
+      </div>
+      <div class="detail" id="n-${k}"${o ? '' : ' hidden'}>
+        <label class="fl">Context or feedback<textarea data-k="${k}" rows="3" placeholder="Why this should sit higher or lower, how often you see it, anything we are missing">${esc(note)}</textarea></label>
+        <p class="ids">Job type ID <code>${esc(d.jid)}</code>${d.tid ? `Tag ID <code>${esc(d.tid)}</code>` : ''}</p>
+      </div>
+    </li>`;
+  }).join('');
+  const same = state.order.every((k, i) => k === BASE[i]), mk = state.movedKeys.length;
+  $('moved').textContent = same ? 'Current order' : `${mk} row${mk === 1 ? '' : 's'} moved`;
+  if (focusK) {
+    const li = ul.querySelector(`li[data-k="${focusK}"]`);
+    if (!li) return;
+    const el = li.querySelector(focusSel);
+    (el && !el.disabled ? el : li.querySelector('[data-a="note"]')).focus();
+    return li;
+  }
+}
+const rowsMoved = () => state.order.filter((k, i) => WAS[k] !== i + 1).length;
+const mark = k => { if (!state.movedKeys.includes(k)) state.movedKeys = [...state.movedKeys, k]; };
+
+function status(msg, cls, undo){
+  const s = $('status');
+  s.className = 'status' + (cls ? ' ' + cls : '');
+  s.textContent = msg;
+  if (undo) {
+    const b = document.createElement('button');
+    b.type = 'button'; b.className = 'lnk'; b.textContent = 'Undo';
+    b.onclick = () => { undo(); status(''); };
+    s.append(' ', b);
+  }
+}
+
+function text(){
+  const L = ['Halfmoon plumbing value ranking (' + VARIANT_LABEL + ')'];
+  if (state.name.trim()) L.push('From: ' + state.name.trim());
+  if (state.agree) L.push('Agrees top jobs go to the highest predicted techs and low jobs get rescheduled first: ' + {yes: 'Yes', partly: 'Partly', no: 'No'}[state.agree]);
+  if (state.agree && state.agree !== 'yes' && state.agreeWhy.trim()) L.push('What they would change: ' + state.agreeWhy.trim());
+  L.push('Reviewed every row: ' + (state.confirmed ? 'Yes' : 'Not confirmed'), '');
+  state.order.forEach((k, i) => {
+    L.push(`${i + 1}. ${label(BY[k])}${WAS[k] !== i + 1 ? ` (was ${WAS[k]})` : ''}`);
+    const n = (state.notes[k] || '').trim();
+    if (n) L.push('   Note: ' + n);
+  });
+  if (state.overall.trim()) L.push('', 'Other feedback: ' + state.overall.trim());
+  return L.join('\n');
+}
+function payload(){
+  const notes = {};
+  Object.keys(state.notes).forEach(k => { const v = (state.notes[k] || '').trim(); if (v && BY[k]) notes[k] = v; });
+  return {
+    variant: VARIANT, at: Date.now(),
+    name: state.name.trim(), agree: state.agree, agreeWhy: state.agree && state.agree !== 'yes' ? state.agreeWhy.trim() : '',
+    confirmed: state.confirmed, overall: state.overall.trim(),
+    order: state.order, notes,
+    movedKeys: state.movedKeys,
+    review: {rowsYouMoved: state.movedKeys.length, rowsInNewPlace: rowsMoved(), moveActions: state.moves, activeSec: state.activeSec, notesAdded: Object.keys(notes).length},
+    items: state.order.map((k, i) => ({rank: i + 1, current: WAS[k], jt: BY[k].jt, tag: BY[k].tag || '', note: notes[k] || ''}))
+  };
+}
+
+/* saving */
+/* saving goes to this site's own API; a personal link (?t=) or a random id kept in this browser says whose answers these are */
+const T = new URLSearchParams(location.search).get('t') || '';
+const CID = (() => {
+  const make = () => Array.from(crypto.getRandomValues(new Uint8Array(16)), b => b.toString(16).padStart(2, '0')).join('');
+  try { let v = localStorage.getItem(LS + '-id'); if (!v) { v = make(); localStorage.setItem(LS + '-id', v); } return v; } catch (e) { return make(); }
+})();
+async function api(path, opts){
+  const r = await fetch(path, Object.assign({headers: {'Content-Type': 'application/json'}}, opts));
+  let j = {}; try { j = await r.json(); } catch (e) {}
+  if (!r.ok) throw new Error(j.error || ('The server answered ' + r.status));
+  return j;
+}
+api('/api/mine?' + (T ? 't=' + encodeURIComponent(T) : 'id=' + CID)).then(j => {
+  if (j.response && !touched && Array.isArray(j.response.order)) { apply(j.response); render(); }
+  if (j.link && !state.name.trim()) { state.name = j.link.name; $('who').value = state.name; }
+  if (j.response && j.response.at) status(`You last submitted on ${new Date(j.response.at).toLocaleString()}. Change anything and submit again to update it.`);
+}).catch(e => { if (T) status(e.message, 'err'); });
+
+function missing(){
+  const m = [];
+  if (!state.name.trim()) m.push(['who', 'your name']);
+  if (!state.agree) m.push(['agreeYes', 'your answer to the question about how we use the ranking']);
+  if (!state.confirmed) m.push(['confirm', 'a tick in the box confirming you went through every row']);
+  return m;
+}
+const andList = a => a.length < 2 ? a.join('') : a.slice(0, -1).join(', ') + ' and ' + a[a.length - 1];
+
+async function submit(){
+  const m = missing();
+  if (m.length) {
+    status('Before you submit, add ' + andList(m.map(x => x[1])) + '.', 'err');
+    $(m[0][0]).focus();
+    return;
+  }
+  const btn = $('submit');
+  btn.disabled = true; status('Saving your ranking…');
+  try {
+    await api('/api/submit', {method: 'POST', body: JSON.stringify(Object.assign(payload(), {id: CID, t: T, website: $('website').value}))});
+    btn.disabled = false; btn.textContent = 'Submit again';
+    $('fb').hidden = true; $('why').textContent = '';
+    status('Submitted. Thanks, the ProBook team will review your ranking.', 'ok');
+  } catch (e) {
+    btn.disabled = false;
+    $('fbtext').value = text(); $('fb').hidden = false;
+    status('Your answers could not be saved. Copy them below and email them to your ProBook contact.', 'err');
+    $('why').textContent = 'Reason: ' + e.message;
+  }
+}
+async function copyAns(){
+  const t = text();
+  $('fbtext').value = t; $('fb').hidden = false;
+  try { await navigator.clipboard.writeText(t); status('Copied. Paste it into an email to your ProBook contact.', 'ok'); }
+  catch (e) { $('fbtext').select(); status('Select the text below and copy it.'); }
+}
+function reset(){
+  const prev = [...state.order], pk = [...state.movedKeys];
+  state.order = [...BASE]; state.movedKeys = []; changed(); render();
+  status('Order reset. Your notes are kept.', '', () => { state.order = prev; state.movedKeys = pk; changed(); render(); });
+}
+
+/* events */
+$('rank').addEventListener('click', e => {
+  const b = e.target.closest('button[data-a]');
+  if (!b) return;
+  const li = b.closest('li'), k = li.dataset.k, a = b.dataset.a, i = state.order.indexOf(k);
+  if (a === 'note') {
+    const o = !open.has(k);
+    o ? open.add(k) : open.delete(k);
+    li.querySelector('.detail').hidden = !o;
+    b.setAttribute('aria-expanded', o);
+    if (o) li.querySelector('textarea').focus();
+    return;
+  }
+  const j = a === 'up' ? i - 1 : i + 1;
+  if (j < 0 || j >= state.order.length) return;
+  const o = [...state.order];
+  [o[i], o[j]] = [o[j], o[i]];
+  state.order = o; state.moves++; mark(k); changed(); render(k, `[data-a="${a}"]`);
+});
+$('rank').addEventListener('input', e => {
+  const t = e.target;
+  if (!t.matches('textarea[data-k]')) return;
+  state.notes[t.dataset.k] = t.value;
+  t.closest('li').classList.toggle('noted', !!t.value.trim());
+  changed();
+});
+$('who').addEventListener('input', e => { state.name = e.target.value; changed(); });
+document.querySelectorAll('input[name="agree"]').forEach(r => r.addEventListener('change', e => {
+  state.agree = e.target.value; $('agreeWhyWrap').hidden = state.agree === 'yes'; changed();
+}));
+$('agreeWhy').addEventListener('input', e => { state.agreeWhy = e.target.value; changed(); });
+$('overall').addEventListener('input', e => { state.overall = e.target.value; changed(); });
+$('confirm').addEventListener('change', e => { state.confirmed = e.target.checked; changed(); });
+$('submit').addEventListener('click', submit);
+$('copy').addEventListener('click', copyAns);
+$('reset').addEventListener('click', reset);
+
+if (window.Sortable) {
+  Sortable.create($('rank'), {
+    draggable: '.it', filter: 'button, textarea, input, .detail', preventOnFilter: false,
+    delay: 200, delayOnTouchOnly: true, animation: 150, ghostClass: 'ghost', fallbackOnBody: true,
+    onEnd(ev){
+      const next = clean([...$('rank').children].map(li => li.dataset.k));
+      if (ev.oldIndex !== ev.newIndex) { state.moves++; mark(ev.item.dataset.k); }
+      state.order = next; changed(); render();
+    }
+  });
+} else document.body.classList.add('nodrag');
+
+/* review time: counts 5 second ticks while the page is open and someone touched it in the last minute */
+let lastAct = 0;
+['pointerdown', 'keydown', 'input', 'wheel', 'touchstart', 'scroll'].forEach(t => addEventListener(t, () => { lastAct = Date.now(); }, {capture: true, passive: true}));
+setInterval(() => {
+  if (document.visibilityState === 'visible' && Date.now() - lastAct < 60000) { state.activeSec += 5; persist(); }
+}, 5000);
+
+/* boot: keep answers through page updates and return visits */
+function start(d){
+  let s = d && Array.isArray(d.order) ? d : null;
+  if (!s) { try { const r = JSON.parse(localStorage.getItem(LS) || 'null'); if (r && Array.isArray(r.order)) s = r; } catch (e) {} }
+  if (s) { apply(s); touched = true; }
+  render();
+}
+start({});
+}
+</script>
+</body>
+</html>
