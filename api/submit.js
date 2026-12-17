@@ -44,8 +44,6 @@ export default guard(async (req, res) => {
     id, at: now, firstAt: (prev && prev.firstAt) || now, submits: ((prev && prev.submits) || 0) + 1,
     variant: str(b.variant, 10),
     name, linkName: link ? link.name : '', viaLink: !!link,
-    agree: ['yes', 'partly', 'no'].includes(b.agree) ? b.agree : '',
-    agreeWhy: str(b.agreeWhy, 2000).trim(),
     overall: str(b.overall, 5000).trim(),
     confirmed: b.confirmed === true,
     order, notes,

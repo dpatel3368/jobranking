@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Halfmoon plumbing value ranking</title>
+<title>Rank your plumbing jobs</title>
 <meta name="robots" content="noindex">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -49,6 +49,11 @@ button,input,select,textarea{font:inherit;color:inherit}
 header.top{padding:40px 0 8px}
 h1{font-family:var(--display);font-weight:700;font-size:clamp(30px,5vw,46px);line-height:1.04;letter-spacing:-.02em;margin:0 0 10px}
 .lede{max-width:70ch;color:var(--ink-2);margin:0 0 10px;font-size:16px}
+.top h2{font-family:var(--body);font-size:17px;font-weight:600;color:var(--ink);margin:18px 0 6px}
+.steps{max-width:70ch;color:var(--ink-2);font-size:16px;margin:0 0 10px;padding-left:24px}
+ul.steps{list-style:disc} ol.steps{list-style:decimal}
+.steps li{border:0;margin:3px 0}
+.lede.small{font-size:14.5px}
 
 /* fields */
 .fl{display:grid;gap:6px;font-size:13.5px;font-weight:500;color:var(--ink-2);min-width:0}
@@ -56,12 +61,15 @@ h1{font-family:var(--display);font-weight:700;font-size:clamp(30px,5vw,46px);lin
 .fl textarea{width:100%;min-height:84px;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--bg);font-size:16px;resize:vertical}
 .who{display:grid;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:18px 20px;margin:20px 0 0}
 .req{color:var(--off)}
-fieldset.fl{border:0;padding:0;margin:0}
-fieldset.fl legend{padding:0;margin:0 0 8px;font-size:15px;font-weight:600;color:var(--ink);max-width:70ch;line-height:1.4}
-.seg2{display:flex;gap:8px;flex-wrap:wrap}
-.seg2 label{display:inline-flex;align-items:center;gap:8px;height:44px;padding:0 16px;border:1px solid var(--line);border-radius:10px;background:var(--bg);cursor:pointer;font-size:15px;font-weight:500;color:var(--ink)}
-.seg2 input{width:18px;height:18px;margin:0;accent-color:var(--computed)}
-.seg2 label:has(input:checked){border-color:var(--computed);background:var(--computed-bg)}
+.ex{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:18px 20px;margin:20px 0 0;display:grid;gap:12px}
+.ex h2{font-size:17px;font-weight:600;margin:0}
+.ex p{margin:0;color:var(--ink-2);max-width:70ch}
+.mini{list-style:none;margin:0;padding:0;display:grid;gap:6px;max-width:520px}
+.mini li{border:1px solid var(--line);border-radius:10px;padding:8px 12px;background:var(--bg);display:flex;gap:12px;align-items:baseline;font-weight:500}
+.mini li b{color:var(--ink-3);font-variant-numeric:tabular-nums;min-width:20px;text-align:right}
+.mini li.hl{border-color:var(--computed);background:var(--computed-bg)}
+.mini li.gap{border:0;background:none;padding:0 12px;color:var(--ink-3)}
+@media (max-width:720px){.ex{padding:16px 14px}}
 .opt{color:var(--ink-3);font-weight:400}
 .who .fl{max-width:420px}
 
@@ -132,11 +140,25 @@ li:last-child{border-bottom:0}
 <body>
 <main class="wrap">
   <header class="top">
-    <h1>Halfmoon plumbing value ranking</h1>
-    <p class="lede">This is how we currently rank your plumbing jobs by value, highest first. We use this order for two things: your top-ranked jobs go to the technicians with the highest revenue predictions for them, and your lowest-ranked jobs are the first to be rescheduled on overbooked days.</p>
-    <p class="lede">Each row is a job type, and some are narrowed by a tag on the job, like the water heater's age or an active leak. A row with no tag covers that job type when none of its tagged rows apply.</p>
-    <p class="lede">Put the rows in the order you would rank them: drag any row (press and hold on a phone) or use the arrows. Add a note anywhere context would help, then submit at the bottom.</p>
+    <h1>Rank your plumbing jobs</h1>
+    <p class="lede">Below are your plumbing jobs, ranked from most to least valuable to Halfmoon.</p>
+    <h2>Why this matters</h2>
+    <ul class="steps">
+      <li>Your top jobs go to your top techs.</li>
+      <li>Your lower-ranked jobs go to your lower-ranked techs.</li>
+      <li>When the board is overbooked, your bottom jobs are the first to be rescheduled.</li>
+    </ul>
+    <h2>What to do</h2>
+    <p class="lede">Move any job that is in the wrong spot. Drag it (press and hold on a phone), or use the arrows.</p>
+    <p class="lede small">Some jobs have a tag, like <em>Water Heater + Water Heater 8+ years</em>, meaning a water heater call where the unit is 8 or more years old. A job with no tag means none of those tags applied.</p>
   </header>
+
+  <div class="ex">
+    <h2>Example</h2>
+    <p>A plain Water Heater call and a Water Heater call tagged 8+ years are not worth the same. An older unit is more likely to turn into a replacement, so that job is worth more. It should go to a better tech, and it most likely should not get rescheduled on an overbooked day. That is why it sits at 2, well above plain Water Heater at 10.</p>
+    <ol class="mini"><li class="hl"><b>2</b>Water Heater <span class="tag">Water Heater 8+ years</span></li><li class="gap">…</li><li><b>10</b>Water Heater</li></ol>
+    <p>Use the same thinking on every row. If a job or tag combo deserves a better tech than its spot, move it up. If it does not, move it down.</p>
+  </div>
 
   <div class="who">
     <label class="fl"><span>Your name <span class="req" aria-hidden="true">*</span></span><input id="who" type="text" autocomplete="name" required></label>
@@ -149,19 +171,10 @@ li:last-child{border-bottom:0}
 
   <div class="send">
     <h2>Send your ranking</h2>
-    <fieldset class="fl">
-      <legend>Do you agree that your top-ranked jobs should go to the technicians with the highest revenue predictions for them, and that your lowest-ranked jobs should be the first to be rescheduled on overbooked days? <span class="req" aria-hidden="true">*</span></legend>
-      <div class="seg2">
-        <label><input type="radio" name="agree" id="agreeYes" value="yes"> Yes</label>
-        <label><input type="radio" name="agree" id="agreePartly" value="partly"> Partly</label>
-        <label><input type="radio" name="agree" id="agreeNo" value="no"> No</label>
-      </div>
-    </fieldset>
-    <label class="fl" id="agreeWhyWrap" hidden>What would you change?<textarea id="agreeWhy" rows="3" placeholder="For example, jobs that should never be rescheduled, or jobs any tech can handle"></textarea></label>
-    <label class="fl"><span>Anything else we should know? <span class="opt">(optional)</span></span><textarea id="overall" rows="4" placeholder="Seasonal swings, jobs that are worth more than they look, anything we are missing"></textarea></label>
-    <label class="okbox"><input type="checkbox" id="confirm"> I went through every row, and this is the order I would rank them in.</label>
+    <label class="fl"><span>Anything else? <span class="opt">(optional)</span></span><textarea id="overall" rows="4" placeholder="Seasonal swings, jobs that are worth more than they look, anything we are missing"></textarea></label>
+    <label class="okbox"><input type="checkbox" id="confirm"> I checked the whole list and it's in the order I want.</label>
     <div class="acts">
-      <button class="btn pri" id="submit" type="button">Submit ranking</button>
+      <button class="btn pri" id="submit" type="button">Send my ranking</button>
       <button class="btn" id="reset" type="button">Reset to current order</button>
     </div>
     <input type="text" name="website" id="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px">
@@ -171,7 +184,7 @@ li:last-child{border-bottom:0}
       <label class="fl">Your answers<textarea id="fbtext" readonly></textarea></label>
       <button class="btn" id="copy" type="button">Copy</button>
     </div>
-    <p class="priv">Only you and the ProBook team can see what you submit. Along with your answers we note how many rows you moved and roughly how long you spent, so we know how much review went into it. You can come back and submit again.</p>
+    <p class="priv">Only you and ProBook see your answers. We also see how many jobs you moved and how long you spent. You can come back and change them anytime.</p>
   </div>
 </main>
 
@@ -179,12 +192,13 @@ li:last-child{border-bottom:0}
 <script>
 {
 const VARIANT = 'A', VARIANT_LABEL = 'reorder current ranking', LS = 'halfmoon-plumbing-rank-a';
-const DATA = [{"jt":"Water Heater.","tag":"Tankless Replace Opportunity","jid":"113889369","tid":"26588101"},{"jt":"Water Heater.","tag":"Water Heater 8+ years","jid":"113889369","tid":"126765352"},{"jt":"Commercial Plumbing Services","tag":"Tankless Replace Opportunity","jid":"113885527","tid":"26588101"},{"jt":"Commercial Plumbing Services","tag":"WH Tank Opportunity","jid":"113885527","tid":"26407620"},{"jt":"Commercial Plumbing Services","tag":"Water Heater 8+ years","jid":"113885527","tid":"126765352"},{"jt":"Pipe & Water Line Repair","tag":"Slab Leak","jid":"113885513","tid":"126678724"},{"jt":"Water Heater.","tag":"WH Tank Opportunity","jid":"113889369","tid":"26407620"},{"jt":"Commercial Plumbing Services","tag":"Slab Leak","jid":"113885527","tid":"126678724"},{"jt":"Pipe & Water Line Repair","tag":"Frozen Pipe","jid":"113885513","tid":"126791717"},{"jt":"Water Heater.","tag":null,"jid":"113889369","tid":null},{"jt":"Pipe & Water Line Repair","tag":null,"jid":"113885513","tid":null},{"jt":"Yard / Meter Leak","tag":null,"jid":"113885998","tid":null},{"jt":"Commercial Plumbing Services","tag":null,"jid":"113885527","tid":null},{"jt":"Commercial Plumbing Services","tag":"Frozen Pipe","jid":"113885527","tid":"126791717"},{"jt":"General Plumbing Repair","tag":null,"jid":"113885612","tid":null},{"jt":"Inspection/Estimates","tag":"Tankless Replace Opportunity","jid":"113886009","tid":"26588101"},{"jt":"Inspection/Estimates","tag":"WH Tank Opportunity","jid":"113886009","tid":"26407620"},{"jt":"Inspection/Estimates","tag":"Water Heater 8+ years","jid":"113886009","tid":"126765352"},{"jt":"Water Quality Systems","tag":null,"jid":"113887458","tid":null},{"jt":"Valve & Pressure Systems","tag":null,"jid":"113891011","tid":null},{"jt":"Commercial Plumbing Services","tag":"Water Heater 1-7 years","jid":"113885527","tid":"126767285"},{"jt":"Commercial Plumbing Services","tag":"Water Heater Leak","jid":"113885527","tid":"126760775"},{"jt":"Gas Line Service","tag":null,"jid":"113885241","tid":null},{"jt":"Inspection/Estimates","tag":"Water Heater 1-7 years","jid":"113886009","tid":"126767285"},{"jt":"Water Heater.","tag":"Water Heater 1-7 years","jid":"113889369","tid":"126767285"},{"jt":"Yard / Meter Leak","tag":"Active Water Leak","jid":"113885998","tid":"126788653"},{"jt":"Commercial Plumbing Services","tag":"Active Water Leak","jid":"113885527","tid":"126788653"},{"jt":"Member Visit","tag":null,"jid":"33311413","tid":null},{"jt":"Membership Maintenance","tag":null,"jid":"41819799","tid":null},{"jt":"Inspection/Estimates","tag":null,"jid":"113886009","tid":null},{"jt":"Pipe & Water Line Repair","tag":"Active Water Leak","jid":"113885513","tid":"126788653"},{"jt":"Water Heater.","tag":"WH Flush","jid":"113889369","tid":"126668881"}];
+const DATA = [{"jt":"Water Heater.","tag":"Tankless Replace Opportunity","jid":"113889369","tid":"26588101"},{"jt":"Water Heater.","tag":"Water Heater 8+ years","jid":"113889369","tid":"126765352"},{"jt":"Commercial Plumbing Services","tag":"Tankless Replace Opportunity","jid":"113885527","tid":"26588101"},{"jt":"Commercial Plumbing Services","tag":"WH Tank Opportunity","jid":"113885527","tid":"26407620"},{"jt":"Commercial Plumbing Services","tag":"Water Heater 8+ years","jid":"113885527","tid":"126765352"},{"jt":"Pipe & Water Line Repair","tag":"Slab Leak","jid":"113885513","tid":"126678724"},{"jt":"Water Heater.","tag":"WH Tank Opportunity","jid":"113889369","tid":"26407620"},{"jt":"Commercial Plumbing Services","tag":"Slab Leak","jid":"113885527","tid":"126678724"},{"jt":"Pipe & Water Line Repair","tag":"Frozen Pipe","jid":"113885513","tid":"126791717"},{"jt":"Water Heater.","tag":null,"jid":"113889369","tid":null},{"jt":"Pipe & Water Line Repair","tag":null,"jid":"113885513","tid":null},{"jt":"Yard / Meter Leak","tag":null,"jid":"113885998","tid":null},{"jt":"Commercial Plumbing Services","tag":null,"jid":"113885527","tid":null},{"jt":"Commercial Plumbing Services","tag":"Frozen Pipe","jid":"113885527","tid":"126791717"},{"jt":"Water Quality Systems","tag":null,"jid":"113887458","tid":null},{"jt":"Valve & Pressure Systems","tag":null,"jid":"113891011","tid":null},{"jt":"Commercial Plumbing Services","tag":"Water Heater 1-7 years","jid":"113885527","tid":"126767285"},{"jt":"Commercial Plumbing Services","tag":"Water Heater Leak","jid":"113885527","tid":"126760775"},{"jt":"Gas Line Service","tag":null,"jid":"113885241","tid":null},{"jt":"Water Heater.","tag":"Water Heater 1-7 years","jid":"113889369","tid":"126767285"},{"jt":"Yard / Meter Leak","tag":"Active Water Leak","jid":"113885998","tid":"126788653"},{"jt":"Commercial Plumbing Services","tag":"Active Water Leak","jid":"113885527","tid":"126788653"},{"jt":"General Plumbing Repair","tag":"WH Tank Opportunity","jid":"113885612","tid":"26407620"},{"jt":"General Plumbing Repair","tag":null,"jid":"113885612","tid":null},{"jt":"Member Visit","tag":null,"jid":"33311413","tid":null},{"jt":"Membership Maintenance","tag":null,"jid":"41819799","tid":null},{"jt":"Inspection/Estimates","tag":null,"jid":"113886009","tid":null},{"jt":"Inspection/Estimates","tag":"Tankless Replace Opportunity","jid":"113886009","tid":"26588101"},{"jt":"Inspection/Estimates","tag":"WH Tank Opportunity","jid":"113886009","tid":"26407620"},{"jt":"Inspection/Estimates","tag":"Water Heater 8+ years","jid":"113886009","tid":"126765352"},{"jt":"Inspection/Estimates","tag":"Water Heater 1-7 years","jid":"113886009","tid":"126767285"},{"jt":"Pipe & Water Line Repair","tag":"Active Water Leak","jid":"113885513","tid":"126788653"},{"jt":"Water Heater.","tag":"WH Flush","jid":"113889369","tid":"126668881"}];
 const key = d => d.jid + '-' + (d.tid || 'base');
 const BY = Object.fromEntries(DATA.map(d => [key(d), d]));
 const BASE = DATA.map(key);
 const WAS = Object.fromEntries(BASE.map((k, i) => [k, i + 1]));
-const label = d => d.jt + (d.tag ? ' + ' + d.tag : '');
+const jtName = s => String(s || '').replace(/\.+$/, '');
+const label = d => jtName(d.jt) + (d.tag ? ' + ' + d.tag : '');
 const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const $ = id => document.getElementById(id);
 const SVG = p => `<svg viewBox="0 0 16 16" aria-hidden="true">${p}</svg>`;
@@ -194,7 +208,7 @@ const ICON = {
   dn: SVG('<path d="M3.5 5.5 8 10l4.5-4.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>')
 };
 
-const fresh = () => ({order: [...BASE], notes: {}, name: '', agree: '', agreeWhy: '', overall: '', confirmed: false, moves: 0, activeSec: 0, movedKeys: []});
+const fresh = () => ({order: [...BASE], notes: {}, name: '', overall: '', confirmed: false, moves: 0, activeSec: 0, movedKeys: []});
 let state = fresh();
 const open = new Set();
 let touched = false, tm;
@@ -207,15 +221,13 @@ function clean(order){
 }
 function fill(){
   $('who').value = state.name;
-  ['yes', 'partly', 'no'].forEach(v => { $('agree' + v[0].toUpperCase() + v.slice(1)).checked = state.agree === v; });
-  $('agreeWhy').value = state.agreeWhy; $('agreeWhyWrap').hidden = !state.agree || state.agree === 'yes';
   $('overall').value = state.overall; $('confirm').checked = state.confirmed;
 }
 function apply(s){
   const f = fresh();
   state = {
     order: clean(s.order), notes: Object.assign({}, s.notes || {}),
-    name: s.name || '', agree: s.agree || '', agreeWhy: s.agreeWhy || '',
+    name: s.name || '',
     overall: s.overall || '', confirmed: !!s.confirmed,
     moves: +(s.moves ?? (s.review && s.review.moveActions)) || f.moves,
     activeSec: +(s.activeSec ?? (s.review && s.review.activeSec)) || f.activeSec,
@@ -230,14 +242,14 @@ function render(focusK, focusSel){
   const ul = $('rank'), n = state.order.length;
   ul.innerHTML = state.order.map((k, i) => {
     const d = BY[k], mv = WAS[k] - (i + 1), o = open.has(k), note = state.notes[k] || '';
-    const tag = d.tag ? `<span class="tag">${esc(d.tag)}</span>` : '';
     const m = mv > 0 ? `<span class="mv up">Up ${mv}</span>` : mv < 0 ? `<span class="mv dn">Down ${-mv}</span>` : '';
+    const tag = d.tag ? `<span class="tag">${esc(d.tag)}</span>` : '';
     const nm = esc(label(d));
     return `<li class="it${note.trim() ? ' noted' : ''}" data-k="${k}">
       <div class="row">
         <span class="grip" aria-hidden="true">${ICON.grip}</span>
         <span class="rk">${i + 1}</span>
-        <span class="nm"><strong>${esc(d.jt)}</strong>${tag}${m}</span>
+        <span class="nm"><strong>${esc(jtName(d.jt))}</strong>${tag}${m}</span>
         <span class="ctl">
           <button class="ib" type="button" data-a="up" aria-label="Move ${nm} up"${i ? '' : ' disabled'}>${ICON.up}</button>
           <button class="ib" type="button" data-a="dn" aria-label="Move ${nm} down"${i < n - 1 ? '' : ' disabled'}>${ICON.dn}</button>
@@ -245,7 +257,7 @@ function render(focusK, focusSel){
         </span>
       </div>
       <div class="detail" id="n-${k}"${o ? '' : ' hidden'}>
-        <label class="fl">Context or feedback<textarea data-k="${k}" rows="3" placeholder="Why this should sit higher or lower, how often you see it, anything we are missing">${esc(note)}</textarea></label>
+        <label class="fl">Anything we should know about this job?<textarea data-k="${k}" rows="3">${esc(note)}</textarea></label>
         <p class="ids">Job type ID <code>${esc(d.jid)}</code>${d.tid ? `Tag ID <code>${esc(d.tid)}</code>` : ''}</p>
       </div>
     </li>`;
@@ -278,8 +290,6 @@ function status(msg, cls, undo){
 function text(){
   const L = ['Halfmoon plumbing value ranking (' + VARIANT_LABEL + ')'];
   if (state.name.trim()) L.push('From: ' + state.name.trim());
-  if (state.agree) L.push('Agrees top jobs go to the highest predicted techs and low jobs get rescheduled first: ' + {yes: 'Yes', partly: 'Partly', no: 'No'}[state.agree]);
-  if (state.agree && state.agree !== 'yes' && state.agreeWhy.trim()) L.push('What they would change: ' + state.agreeWhy.trim());
   L.push('Reviewed every row: ' + (state.confirmed ? 'Yes' : 'Not confirmed'), '');
   state.order.forEach((k, i) => {
     L.push(`${i + 1}. ${label(BY[k])}${WAS[k] !== i + 1 ? ` (was ${WAS[k]})` : ''}`);
@@ -294,7 +304,7 @@ function payload(){
   Object.keys(state.notes).forEach(k => { const v = (state.notes[k] || '').trim(); if (v && BY[k]) notes[k] = v; });
   return {
     variant: VARIANT, at: Date.now(),
-    name: state.name.trim(), agree: state.agree, agreeWhy: state.agree && state.agree !== 'yes' ? state.agreeWhy.trim() : '',
+    name: state.name.trim(),
     confirmed: state.confirmed, overall: state.overall.trim(),
     order: state.order, notes,
     movedKeys: state.movedKeys,
@@ -319,14 +329,13 @@ async function api(path, opts){
 api('/api/mine?' + (T ? 't=' + encodeURIComponent(T) : 'id=' + CID)).then(j => {
   if (j.response && !touched && Array.isArray(j.response.order)) { apply(j.response); render(); }
   if (j.link && !state.name.trim()) { state.name = j.link.name; $('who').value = state.name; }
-  if (j.response && j.response.at) status(`You last submitted on ${new Date(j.response.at).toLocaleString()}. Change anything and submit again to update it.`);
+  if (j.response && j.response.at) status(`You last sent this on ${new Date(j.response.at).toLocaleString()}. Change anything and send again to update it.`);
 }).catch(e => { if (T) status(e.message, 'err'); });
 
 function missing(){
   const m = [];
   if (!state.name.trim()) m.push(['who', 'your name']);
-  if (!state.agree) m.push(['agreeYes', 'your answer to the question about how we use the ranking']);
-  if (!state.confirmed) m.push(['confirm', 'a tick in the box confirming you went through every row']);
+  if (!state.confirmed) m.push(['confirm', 'a tick in the box saying you checked the whole list']);
   return m;
 }
 const andList = a => a.length < 2 ? a.join('') : a.slice(0, -1).join(', ') + ' and ' + a[a.length - 1];
@@ -334,7 +343,7 @@ const andList = a => a.length < 2 ? a.join('') : a.slice(0, -1).join(', ') + ' a
 async function submit(){
   const m = missing();
   if (m.length) {
-    status('Before you submit, add ' + andList(m.map(x => x[1])) + '.', 'err');
+    status('Before you send, add ' + andList(m.map(x => x[1])) + '.', 'err');
     $(m[0][0]).focus();
     return;
   }
@@ -342,9 +351,9 @@ async function submit(){
   btn.disabled = true; status('Saving your ranking…');
   try {
     await api('/api/submit', {method: 'POST', body: JSON.stringify(Object.assign(payload(), {id: CID, t: T, website: $('website').value}))});
-    btn.disabled = false; btn.textContent = 'Submit again';
+    btn.disabled = false; btn.textContent = 'Send again';
     $('fb').hidden = true; $('why').textContent = '';
-    status('Submitted. Thanks, the ProBook team will review your ranking.', 'ok');
+    status('Sent. Thanks, the ProBook team will review your ranking.', 'ok');
   } catch (e) {
     btn.disabled = false;
     $('fbtext').value = text(); $('fb').hidden = false;
@@ -391,10 +400,6 @@ $('rank').addEventListener('input', e => {
   changed();
 });
 $('who').addEventListener('input', e => { state.name = e.target.value; changed(); });
-document.querySelectorAll('input[name="agree"]').forEach(r => r.addEventListener('change', e => {
-  state.agree = e.target.value; $('agreeWhyWrap').hidden = state.agree === 'yes'; changed();
-}));
-$('agreeWhy').addEventListener('input', e => { state.agreeWhy = e.target.value; changed(); });
 $('overall').addEventListener('input', e => { state.overall = e.target.value; changed(); });
 $('confirm').addEventListener('change', e => { state.confirmed = e.target.checked; changed(); });
 $('submit').addEventListener('click', submit);

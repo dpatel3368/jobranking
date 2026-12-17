@@ -245,7 +245,6 @@ function subHTML(r, isOpen){
     `<span class="ch ${mv ? 'good' : 'warn'}">${mv} row${mv === 1 ? '' : 's'} moved</span>`,
     `<span class="ch">${time} on the page</span>`,
     `<span class="ch">${nn} note${nn === 1 ? '' : 's'}</span>`,
-    r.agree === 'yes' ? '<span class="ch good">Agrees with how we use it</span>' : r.agree === 'partly' ? '<span class="ch warn">Partly agrees</span>' : r.agree === 'no' ? '<span class="ch bad">Disagrees</span>' : '',
     r.confirmed ? '<span class="ch good">Confirmed every row</span>' : '<span class="ch bad">Did not confirm</span>',
     !mv && secs < 120 ? '<span class="ch bad">Possible rubber stamp</span>' : ''
   ].join('');
@@ -255,13 +254,12 @@ function subHTML(r, isOpen){
   const rows = items.map((it, i) => {
     const d = (+it.current || 0) - (+it.rank || 0);
     const ch = !it.current ? '' : d > 0 ? `<span class="up">Up ${d}</span> <span class="was">(was ${+it.current})</span>` : d < 0 ? `<span class="dn">Down ${-d}</span> <span class="was">(was ${+it.current})</span>` : '<span class="was">Same</span>';
-    return `<tr class="${mine.has(order[i]) ? 'you' : ''}"><td>${+it.rank || i + 1}</td><td><strong>${esc(it.jt || '')}</strong>${it.tag ? `<span class="tag">${esc(it.tag)}</span>` : ''}${it.note ? `<span class="note"><b>Note:</b> ${esc(it.note)}</span>` : ''}</td><td>${ch}</td></tr>`;
+    return `<tr class="${mine.has(order[i]) ? 'you' : ''}"><td>${+it.rank || i + 1}</td><td><strong>${esc(String(it.jt || '').replace(/\.+$/, ''))}</strong>${it.tag ? `<span class="tag">${esc(it.tag)}</span>` : ''}${it.note ? `<span class="note"><b>Note:</b> ${esc(it.note)}</span>` : ''}</td><td>${ch}</td></tr>`;
   }).join('');
   const meta = [when(r.at), r.viaLink ? 'personal link' + (r.linkName && r.linkName !== r.name ? ' for ' + r.linkName : '') : 'plain link', (+r.submits || 1) > 1 ? `submitted ${+r.submits} times` : ''].filter(Boolean).join(' · ');
   return `<details class="sub" data-id="${esc(r.id)}"${isOpen ? ' open' : ''}>
     <summary><div class="sh"><h2>${esc(r.name || 'No name given')}</h2><span>${esc(meta)}</span></div><div class="chips">${chips}</div></summary>
     <div class="sb">
-      ${r.agreeWhy ? `<h3>What they would change about how we use it</h3><p class="fbk">${esc(r.agreeWhy)}</p>` : ''}
       ${r.overall ? `<h3>Anything else</h3><p class="fbk">${esc(r.overall)}</p>` : ''}
       <h3>Their ranking</h3>
       <p class="key"><i></i>Rows they moved themselves</p>
