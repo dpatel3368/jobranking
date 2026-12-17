@@ -11,7 +11,7 @@ A customer form for ranking job type and tag combinations, plus a password-prote
 1. **Put the project on Vercel**, either way:
    - From a terminal in this folder: `npx vercel` and follow the prompts (pick your ProBook team).
    - Or push this folder to a GitHub repo, then in Vercel choose Add New, Project, and import that repo. No build settings to change.
-2. **Add storage.** In the Vercel project, open Storage, create an Upstash for Redis database (the free plan is plenty) and connect it to this project for all environments.
+2. **Add storage.** In the Vercel project, open Storage, create a Redis Cloud database and connect it to this project. Use its full connection URL in the secret production environment variable `JOBRANKING_REDIS_URL` (or `REDIS_URL`). Never commit the URL.
 3. **Set the admin password.** Settings, Environment Variables, add `ADMIN_PASSWORD` with a password only your team knows.
 4. **Redeploy** so the storage and password take effect: Deployments, the latest one, Redeploy (or `npx vercel --prod`).
 5. Open `https://<your-project>.vercel.app/admin`, sign in, and create a personal link for each manager.
